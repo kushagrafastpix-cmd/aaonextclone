@@ -8,7 +8,7 @@ function Footer() {
         <div className="footer-column">
           <h3 className="footer-heading"><Link href="/">HOME</Link></h3>
           <h3 className="footer-heading"><Link href="/series">SERIES</Link></h3>
-          <h3 className="footer-heading"><Link href="/movies">MOVIES</Link></h3>
+          <h3 className="footer-heading"><Link href="/movie">MOVIES</Link></h3>
           <h3 className="footer-heading"><Link href="/songs">SONGS</Link></h3>
         </div>
 

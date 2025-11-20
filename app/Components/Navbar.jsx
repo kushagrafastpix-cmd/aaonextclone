@@ -30,9 +30,9 @@ function Navbar({ onSearch }) {
                 <nav className={`nav-menu ${open ? 'open' : ''}`}>
                     <ul>
                         <li><Link href="/">HOME</Link></li>
-                        <li><Link href="/movies">MOVIES</Link></li>
-                        <li>SERIES</li>
-                        <li>SONGS</li>
+                        <li><Link href="/movie">MOVIES</Link></li>
+                        <li><Link href="/series">SERIES</Link></li>
+                        <li><Link href="/songs">SONGS</Link></li>
                         <li className='search-item'>
                             <SearchBar onSearch={onSearch} />
                         </li>
