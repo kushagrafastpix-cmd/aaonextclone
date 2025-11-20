@@ -1,66 +1,140 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import React from 'react';
+import { Carousel } from 'antd';
+import Image from 'next/image';
+import banner from '../public/banimg.jpg';
+import CorouselPage from './Components/Corousel';
 
-export default function Home() {
+const contentStyle = {
+  margin: 0,
+  height: '270px',
+  color: '#fff',
+  lineHeight: 'normal',
+  textAlign: 'center',
+  background: '#364d79',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+};
+
+const category = ['Upcoming','Trending Now','Action','Drama'];
+
+async function fetchCartsData() {
+  try {
+    const response = await fetch('https://dummyjson.com/carts', {
+      next: { revalidate: 60 }, 
+    });
+    if (!response.ok) throw new Error('Failed to fetch carts');
+    const data = await response.json();
+    return data.carts || [];
+  } catch (error) {
+    console.error('Error fetching carts:', error);
+    return [];
+  }
+}
+
+export default async function App() {
+  const carts = await fetchCartsData();
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <>
+      <div className='main-banner'>
+      <Carousel arrows infinite={false}>
+        <div>
+          <h3 style={contentStyle}>
             <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src={banner}
+              alt="Banner 1"
+              width={1500}
+              height={400}
             />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </h3>
         </div>
-      </main>
+        <div>
+          <h3 style={contentStyle}>
+            <Image
+              src={banner}
+              alt="Banner 1"
+              width={1500}
+              height={400}
+            />
+          </h3>
+        </div>
+        <div>
+          <h3 style={contentStyle}>
+            <Image
+              src={banner}
+              alt="Banner 1"
+              width={1500}
+              height={400}
+            />
+          </h3>
+        </div>
+        <div>
+          <h3 style={contentStyle}>
+            <Image
+              src={banner}
+              alt="Banner 1"
+              width={1500}
+              height={400}
+            />
+          </h3>
+        </div>
+        <div>
+          <h3 style={contentStyle}>
+            <Image
+              src={banner}
+              alt="Banner 1"
+              width={1500}
+              height={400}
+            />
+          </h3>
+        </div>
+        <div>
+          <h3 style={contentStyle}>
+            <Image
+              src={banner}
+              alt="Banner 1"
+              width={1500}
+              height={400}
+            />
+          </h3>
+        </div>
+        <div>
+          <h3 style={contentStyle}>
+            <Image
+              src={banner}
+              alt="Banner 1"
+              width={1500}
+              height={400}
+            />
+          </h3>
+        </div>
+        <div>
+          <h3 style={contentStyle}>
+            <Image
+              src={banner}
+              alt="Banner 1"
+              width={1500}
+              height={400}
+            />
+          </h3>
+        </div>
+      </Carousel>
     </div>
+    <br />
+    <div className='main-content'>
+      <div className='section-heading'>
+        <CorouselPage products={carts[4]?.products || []} category={category[0]}/>
+      </div>
+      <div className='section-heading'>
+        <CorouselPage products={carts[10]?.products || []} category={category[1]} />
+      </div>
+      <div className='section-heading'>
+        <CorouselPage products={carts[13]?.products || []} category={category[2]} />
+      </div>
+      <div className='section-heading'>
+        <CorouselPage products={carts[17]?.products || []} category={category[3]} />
+      </div>
+    </div>
+  </>
   );
 }
