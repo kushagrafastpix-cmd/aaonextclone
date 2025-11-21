@@ -5,6 +5,8 @@ import { IoIosLogOut } from "react-icons/io";
 import { LuClock4 } from "react-icons/lu";
 import { MdOutlineSubscriptions } from "react-icons/md";
 import { MdOutlineAccountBox } from "react-icons/md";
+import { IoMdHeartEmpty } from "react-icons/io";
+
 import Link from 'next/link';
 
 
@@ -30,6 +32,13 @@ const items = [
     <Link href="/account/watchhistory">Watch History</Link>
     ),
     icon: <LuClock4 />,
+  },
+  {
+    key: '6',
+    label: (
+    <Link href="/account/wishlist">Wishlist</Link>
+    ),
+    icon: <IoMdHeartEmpty />,
   },
   {
     key: '4',

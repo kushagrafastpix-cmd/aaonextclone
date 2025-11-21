@@ -59,10 +59,10 @@ function SearchPage() {
     <div style={{ padding: 24 }}>
       {q ? (
         <>
-          <h2>Search results for "{q}"</h2>
+          {/* <h2>Search results for "{q}"</h2>
           <p style={{ marginTop: 8 }}>
             {loading ? 'Loading...' : `Found ${products.length} result(s).`}
-          </p>
+          </p> */}
           {products.length > 0 ? (
             <div style={{ marginTop: 16 }}>
               <CorouselPage products={products} category={`Results (${products.length})`} />

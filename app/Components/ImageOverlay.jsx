@@ -2,14 +2,41 @@
 import Image from 'next/image';
 import { useState, useRef } from 'react';
 import mediaJSON from '../../public/data.js';
+import { useWishlist } from "./WishlistContext";
+import { useWatchHistory } from "./WatchHistoryContext";
+
 
 const ImageOverlay = ({ src, alt, text }) => {
+  const { addToWishlist } = useWishlist();
+  const { addToWatchHistory } = useWatchHistory();
   const [showPlayer, setShowPlayer] = useState(false);
   const [videoSrc, setVideoSrc] = useState('');
   const videoRef = useRef(null);
 
+
+  const handleWishlist = () => {
+    const item = {
+      id: Date.now(),
+      title: text,
+      thumbnail: src,
+      price: 0
+    };
+
+    addToWishlist(item);
+    alert("Added to wishlist!");
+  };
+
   const handlePlay = () => {
     try {
+      const item = {
+        id: Date.now(),
+        title: text,
+        thumbnail: src,
+        price: 0
+      };
+
+      addToWatchHistory(item);
+
       const firstVideo = mediaJSON?.categories?.[0]?.videos?.[0];
       const srcUrl = firstVideo?.sources?.[0] || '';
       if (srcUrl) {
@@ -29,7 +56,8 @@ const ImageOverlay = ({ src, alt, text }) => {
         videoRef.current.pause();
         videoRef.current.currentTime = 0;
       } catch (e) {
-        console.error('Error pausing video', e);}
+        console.error('Error pausing video', e);
+      }
     }
     setShowPlayer(false);
     setVideoSrc('');
@@ -48,6 +76,9 @@ const ImageOverlay = ({ src, alt, text }) => {
         <div className='overlay-inner-text'> 2024 •U •Drama •166 min</div>
         <button className="overlay-button" onClick={handlePlay}>
           Play
+        </button>
+        <button title='Add To Wishlist' className="overlay-button-2" onClick={handleWishlist}>
+          +
         </button>
       </div>
 

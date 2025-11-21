@@ -11,7 +11,7 @@ export default function CorouselPage({ products = [], category}) {
   if (!products || products.length === 0) {
     return (
       <div className="carousel-page">
-        <h2 className="carousel-title">No products available</h2>
+        <h2 className="carousel-title">No Movies Found</h2>
       </div>
     );
   }
@@ -71,6 +71,7 @@ export default function CorouselPage({ products = [], category}) {
                 className="carousel-item"
                 key={product?.id != null ? `${product.id}-${idx}` : `product-${idx}`}
               >
+                {/* movies page pe jaraha hai */}
                 <Link href={`/movies/${encodeURIComponent(product.title)}`} style={{ textDecoration: 'none' }}>
                   <div className="movie-card" style={{ cursor: 'pointer' }}>
                     <img

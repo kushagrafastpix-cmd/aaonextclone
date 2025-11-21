@@ -1,14 +1,15 @@
-import React from 'react'
+'use client';
+import React from 'react';
+import { useWatchHistory } from "../../Components/WatchHistoryContext"; 
+import CorouselPage from '../../Components/Corousel';
 
-function page() {
+export default function WishlistPage() {
+  const { watchHistory } = useWatchHistory();
+  
   return (
-   <>
     <div className='watch-history-container'>
-      <h1>Your Watch History is empty!</h1>
-      <h2>Start & Enjoy watching out content</h2>
+      <h1>Your Watch History</h1>
+      <CorouselPage products={watchHistory} />
     </div>
-    </>
-  )
+  );
 }
-
-export default page

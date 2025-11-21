@@ -5,6 +5,8 @@ import Link from 'next/link'
 import logo from '../../public/logofinal.png'
 import SearchBar from './SearchBar'
 import ProfileSection from './Profile'
+import { BiCategory } from "react-icons/bi";
+
 
 function Navbar({ onSearch }) {
     const [open, setOpen] = useState(false)
@@ -36,6 +38,7 @@ function Navbar({ onSearch }) {
                         <li className='search-item'>
                             <SearchBar onSearch={onSearch} />
                         </li>
+                        <li title='Categories'><Link href="/category"><BiCategory size={27} /> </Link></li>
                         <li>
                             <ProfileSection />
                         </li>
