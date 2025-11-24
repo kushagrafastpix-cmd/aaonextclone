@@ -2,7 +2,7 @@
 import React, { useState, useRef } from 'react'
 import { useRouter } from 'next/navigation'
 
-function SearchBar({ onSearch }) {
+function SearchBar() {
   const [value, setValue] = useState('')
   const router = useRouter()
   const debounceRef = useRef(null)
@@ -14,7 +14,7 @@ function SearchBar({ onSearch }) {
     } else {
       router.push('/')
     }
-    onSearch && onSearch(trimmed)
+    // onSearch && onSearch(trimmed)
   }
 
   const handleInputChange = (e) => {

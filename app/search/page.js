@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import CorouselPage from '../Components/Corousel'
 
+
 function SearchPage() {
   const searchParams = useSearchParams()
   const q = (searchParams?.get('q') || '').trim()

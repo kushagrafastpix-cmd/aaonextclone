@@ -20,8 +20,6 @@ function Navbar({ onSearch }) {
 
                 <button
                     className="nav-toggle"
-                    aria-label={open ? 'Close menu' : 'Open menu'}
-                    aria-expanded={open}
                     onClick={() => setOpen((s) => !s)}
                 >
                     <span className="bar" />
@@ -36,7 +34,7 @@ function Navbar({ onSearch }) {
                         <li><Link href="/series">SERIES</Link></li>
                         <li><Link href="/songs">SONGS</Link></li>
                         <li className='search-item'>
-                            <SearchBar onSearch={onSearch} />
+                            <SearchBar />
                         </li>
                         <li title='Categories'><Link href="/category"><BiCategory size={27} /> </Link></li>
                         <li>

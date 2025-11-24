@@ -5,7 +5,7 @@ import mediaJSON from '../../public/data.js';
 import { useWishlist } from "./WishlistContext";
 import { useWatchHistory } from "./WatchHistoryContext";
 
-
+// from movies[movie]
 const ImageOverlay = ({ src, alt, text }) => {
   const { addToWishlist } = useWishlist();
   const { addToWatchHistory } = useWatchHistory();
